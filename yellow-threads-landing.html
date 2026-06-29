@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Yellow Threads | Transportation Intelligence</title>
+		<style>
+			:root {
+				--yt-navy-950: #001522;
+				--yt-navy-925: #031b2b;
+				--yt-navy-900: #072034;
+				--yt-navy-850: #09283f;
+				--yt-navy-800: #0c2d46;
+				--yt-yellow: #ffc400;
+				--yt-yellow-deep: #e5a900;
+				--yt-white: #ffffff;
+				--yt-ink: #07111f;
+				--yt-muted: #5f6b78;
+				--yt-line: #dfe4ea;
+				--yt-cream: #f7f5f0;
+				--yt-paper: #fbfaf7;
+				--yt-blue: #1264a3;
+				--yt-green: #48a858;
+				--yt-purple: #7b56b4;
+				--yt-orange: #f26c2f;
+				--font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+				--font-script: "Marker Felt", "Comic Sans MS", "Bradley Hand", cursive;
+				--page-max: 1800px;
+				--content-max: 1640px;
+				--gutter-desktop: 48px;
+				--gutter-tablet: 32px;
+				--gutter-mobile: 18px;
+				--radius-card: 8px;
+				--radius-product: 18px;
+				--radius-button: 8px;
+				--shadow-product: 0 22px 60px rgb(0 0 0 / 38%);
+				--shadow-card: 0 8px 24px rgb(7 17 31 / 10%);
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+				min-width: 0;
+				overflow-x: hidden;
+				background: var(--yt-paper);
+				color: var(--yt-ink);
+				font-family: var(--font-sans);
+			}
+
+			body {
+				line-height: 1.5;
+			}
+
+			img {
+				display: block;
+				max-width: 100%;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			button,
+			a.button {
+				font: inherit;
+			}
+
+			.page {
+				width: 100%;
+				background: var(--yt-paper);
+			}
+
+			.site-header {
+				position: relative;
+				z-index: 10;
+				height: 74px;
+				background: var(--yt-navy-950);
+				color: var(--yt-white);
+				border-bottom: 1px solid rgb(255 255 255 / 8%);
+			}
+
+			.header-inner {
+				display: grid;
+				grid-template-columns: 315px 1fr 270px;
+				align-items: center;
+				gap: 28px;
+				width: min(100%, var(--content-max));
+				height: 100%;
+				margin: 0 auto;
+				padding: 0 var(--gutter-desktop);
+			}
+
+			.brand-lockup {
+				display: inline-flex;
+				align-items: center;
+				width: 310px;
+				min-width: 0;
+			}
+
+			.brand-lockup img {
+				width: 310px;
+				height: 60px;
+				object-fit: contain;
+			}
+
+			.primary-nav {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 44px;
+				min-width: 0;
+				white-space: nowrap;
+				font-size: 14px;
+				font-weight: 800;
+				text-transform: uppercase;
+			}
+
+			.nav-chevron {
+				margin-left: 4px;
+				font-size: 10px;
+			}
+
+			.header-actions {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 26px;
+				white-space: nowrap;
+				font-size: 14px;
+				font-weight: 800;
+				text-transform: uppercase;
+			}
+
+			.login-link {
+				color: var(--yt-white);
+			}
+
+			.button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				min-height: 48px;
+				border-radius: var(--radius-button);
+				border: 1px solid transparent;
+				padding: 0 22px;
+				white-space: nowrap;
+				font-size: 15px;
+				font-weight: 850;
+				text-transform: uppercase;
+				cursor: pointer;
+			}
+
+			.button-primary {
+				background: var(--yt-yellow);
+				color: #050505;
+				border-color: var(--yt-yellow-deep);
+				box-shadow: 0 7px 0 rgb(0 0 0 / 15%);
+			}
+
+			.button-primary:focus-visible,
+			.button-secondary:focus-visible,
+			.login-link:focus-visible,
+			.primary-nav a:focus-visible {
+				outline: 3px solid rgb(255 196 0 / 55%);
+				outline-offset: 4px;
+			}
+
+			.button-secondary {
+				background: transparent;
+				color: var(--yt-white);
+				border-color: rgb(255 255 255 / 70%);
+			}
+
+			.button-dark {
+				background: var(--yt-navy-950);
+				color: var(--yt-white);
+				border-color: var(--yt-navy-950);
+			}
+
+			.icon-mini {
+				width: 19px;
+				height: 19px;
+				object-fit: contain;
+			}
+
+			.hero-district {
+				position: relative;
+				background:
+					linear-gradient(100deg, var(--yt-navy-950) 0%, var(--yt-navy-900) 42%, var(--yt-navy-950) 100%);
+				color: var(--yt-white);
+			}
+
+			.hero-shell {
+				display: grid;
+				grid-template-columns: minmax(390px, 34%) minmax(660px, 66%);
+				gap: 54px;
+				align-items: center;
+				width: min(100%, var(--content-max));
+				min-height: 606px;
+				margin: 0 auto;
+				padding: 42px var(--gutter-desktop) 18px;
+			}
+
+			.hero-copy {
+				position: relative;
+				z-index: 2;
+				min-width: 0;
+			}
+
+			.eyebrow {
+				margin: 0 0 12px;
+				color: var(--yt-yellow);
+				font-size: 16px;
+				font-weight: 900;
+				line-height: 1.2;
+				text-transform: uppercase;
+			}
+
+			.hero-title {
+				margin: 0;
+				max-width: 560px;
+				font-size: 66px;
+				font-weight: 900;
+				line-height: 0.97;
+				letter-spacing: 0;
+			}
+
+			.title-line {
+				display: block;
+			}
+
+			.marker-line {
+				position: relative;
+				display: inline-block;
+				margin-top: 4px;
+				color: var(--yt-yellow);
+				font-family: var(--font-script);
+				font-size: 68px;
+				font-weight: 900;
+				line-height: 0.95;
+				text-shadow: 0 2px 0 rgb(0 0 0 / 18%);
+				transform: rotate(-2deg);
+			}
+
+			.marker-line::after {
+				position: absolute;
+				left: 0;
+				bottom: -13px;
+				width: 104%;
+				height: 28px;
+				background: url("assets/brand/yellow-marker-stroke.png") center / 100% 100% no-repeat;
+				content: "";
+			}
+
+			.hero-body {
+				max-width: 520px;
+				margin: 30px 0 26px;
+				font-size: 21px;
+				line-height: 1.55;
+			}
+
+			.hero-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 14px;
+				align-items: center;
+				margin-bottom: 30px;
+			}
+
+			.hero-benefits {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(92px, 1fr));
+				gap: 16px;
+				max-width: 600px;
+			}
+
+			.benefit {
+				min-width: 0;
+			}
+
+			.benefit-icon {
+				display: grid;
+				width: 48px;
+				height: 48px;
+				place-items: center;
+				margin-bottom: 9px;
+				border: 2px solid var(--yt-yellow);
+				border-radius: 50%;
+			}
+
+			.benefit-icon img {
+				width: 30px;
+				height: 30px;
+				object-fit: contain;
+			}
+
+			.benefit strong {
+				display: block;
+				color: var(--yt-yellow);
+				font-size: 13px;
+				font-weight: 900;
+				line-height: 1.2;
+				text-transform: uppercase;
+			}
+
+			.benefit span {
+				display: block;
+				margin-top: 4px;
+				font-size: 14px;
+				line-height: 1.4;
+			}
+
+			.hero-product {
+				min-width: 0;
+			}
+
+			.product-frame {
+				overflow: hidden;
+				border: 7px solid rgb(221 228 235 / 88%);
+				border-radius: var(--radius-product);
+				background: var(--yt-white);
+				box-shadow: var(--shadow-product);
+			}
+
+			.hero-product .product-frame {
+				height: 584px;
+			}
+
+			.product-frame img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: left top;
+			}
+
+			.trust-strip {
+				background: var(--yt-white);
+				border-bottom: 1px solid var(--yt-line);
+			}
+
+			.trust-inner {
+				width: min(100%, 1500px);
+				margin: 0 auto;
+				padding: 12px var(--gutter-desktop) 18px;
+			}
+
+			.trust-title {
+				margin: 0 0 8px;
+				color: #15314e;
+				text-align: center;
+				font-size: 14px;
+				font-weight: 900;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.trust-logos {
+				display: grid;
+				grid-template-columns: repeat(6, minmax(170px, 1fr));
+				gap: 18px;
+				align-items: center;
+			}
+
+			.trust-logo {
+				display: grid;
+				grid-template-columns: 54px minmax(0, 1fr);
+				gap: 12px;
+				align-items: center;
+				min-width: 0;
+				min-height: 64px;
+			}
+
+			.trust-logo img {
+				width: 54px;
+				height: 54px;
+				object-fit: contain;
+			}
+
+			.trust-logo-copy {
+				min-width: 0;
+				color: #15314e;
+				line-height: 1.05;
+			}
+
+			.trust-logo-name {
+				display: block;
+				font-size: 18px;
+				font-weight: 900;
+				letter-spacing: 0;
+			}
+
+			.trust-logo-subtitle {
+				display: block;
+				margin-top: 4px;
+				color: #264463;
+				font-size: 12px;
+				font-weight: 700;
+				line-height: 1.15;
+			}
+
+			.trust-more {
+				color: #102d4c;
+				font-size: 16px;
+				font-weight: 800;
+				line-height: 1.25;
+			}
+
+			.section {
+				background: var(--yt-white);
+			}
+
+			.section.alt {
+				background: var(--yt-paper);
+			}
+
+			.section-inner {
+				width: min(100%, var(--content-max));
+				margin: 0 auto;
+				padding: 44px var(--gutter-desktop);
+			}
+
+			.section-heading {
+				margin: 0 0 26px;
+				text-align: center;
+			}
+
+			.section-heading h2 {
+				margin: 0;
+				font-size: 34px;
+				line-height: 1.15;
+			}
+
+			.section-heading p {
+				margin: 8px 0 0;
+				color: var(--yt-muted);
+				font-size: 16px;
+			}
+
+			.role-grid,
+			.driver-love-grid {
+				display: grid;
+				grid-template-columns: repeat(5, minmax(0, 1fr));
+				gap: 24px;
+			}
+
+			.role-card,
+			.love-card,
+			.testimonial-card {
+				min-width: 0;
+				border: 1px solid var(--yt-line);
+				border-radius: var(--radius-card);
+				background: var(--yt-white);
+				box-shadow: var(--shadow-card);
+			}
+
+			.role-card {
+				display: grid;
+				grid-template-columns: 68px 1fr;
+				gap: 18px;
+				min-height: 142px;
+				padding: 22px;
+			}
+
+			.role-icon,
+			.love-icon {
+				display: grid;
+				flex: 0 0 auto;
+				width: 66px;
+				height: 66px;
+				place-items: center;
+				border-radius: 50%;
+			}
+
+			.role-icon img,
+			.love-icon img {
+				width: 38px;
+				height: 38px;
+				object-fit: contain;
+			}
+
+			.role-yellow {
+				background: var(--yt-yellow);
+			}
+
+			.role-blue {
+				background: #e7f1fa;
+			}
+
+			.role-purple {
+				background: #efe8f7;
+			}
+
+			.role-green {
+				background: #e9f6ec;
+			}
+
+			.role-orange {
+				background: #fff0e8;
+			}
+
+			.role-card h3,
+			.love-card h3,
+			.proof-card h3,
+			.feature-item h3 {
+				margin: 0;
+				font-size: 14px;
+				font-weight: 900;
+				line-height: 1.25;
+				text-transform: uppercase;
+			}
+
+			.role-card p,
+			.love-card p,
+			.proof-card p,
+			.feature-item p {
+				margin: 8px 0 0;
+				color: #172236;
+				font-size: 14px;
+				line-height: 1.45;
+			}
+
+			.role-card a {
+				display: inline-block;
+				margin-top: 15px;
+				color: #005da8;
+				font-size: 13px;
+				font-weight: 800;
+			}
+
+			.driver-reporting {
+				position: relative;
+				overflow: hidden;
+				background: var(--yt-navy-950);
+				color: var(--yt-white);
+			}
+
+			.driver-bg {
+				position: absolute;
+				inset: 0;
+				background:
+					linear-gradient(90deg, rgb(0 21 34 / 94%) 0%, rgb(0 21 34 / 78%) 40%, rgb(0 21 34 / 28%) 78%),
+					url("assets/lifestyle/driver-phone-bus-hero.png") right center / cover no-repeat;
+			}
+
+			.driver-inner {
+				position: relative;
+				display: grid;
+				grid-template-columns: minmax(360px, 42%) minmax(580px, 58%);
+				gap: 42px;
+				align-items: center;
+				width: min(100%, var(--content-max));
+				min-height: 640px;
+				margin: 0 auto;
+				padding: 58px var(--gutter-desktop);
+			}
+
+			.driver-copy {
+				min-width: 0;
+			}
+
+			.driver-title {
+				margin: 0;
+				max-width: 520px;
+				font-size: 54px;
+				font-weight: 900;
+				line-height: 0.98;
+			}
+
+			.driver-script {
+				position: relative;
+				display: inline-block;
+				margin-top: 8px;
+				color: var(--yt-yellow);
+				font-family: var(--font-script);
+				font-size: 52px;
+				font-weight: 900;
+				line-height: 1;
+				transform: rotate(-2deg);
+			}
+
+			.driver-script::after {
+				position: absolute;
+				left: 4px;
+				bottom: -13px;
+				width: 104%;
+				height: 22px;
+				background: url("assets/brand/yellow-marker-stroke.png") center / 100% 100% no-repeat;
+				content: "";
+			}
+
+			.driver-body {
+				max-width: 500px;
+				margin: 32px 0 28px;
+				font-size: 19px;
+				line-height: 1.55;
+			}
+
+			.driver-benefits {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 22px;
+				max-width: 620px;
+			}
+
+			.driver-benefits .benefit-icon {
+				margin-bottom: 10px;
+			}
+
+			.driver-product {
+				min-width: 0;
+			}
+
+			.driver-product .product-frame {
+				height: 536px;
+				border-width: 6px;
+			}
+
+			.driver-product .product-frame img {
+				object-fit: cover;
+				object-position: center top;
+			}
+
+			.love-card {
+				display: flex;
+				gap: 18px;
+				align-items: flex-start;
+				min-height: 148px;
+				padding: 24px;
+			}
+
+			.product-proof-grid {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 26px;
+			}
+
+			.proof-card {
+				display: flex;
+				min-width: 0;
+				min-height: 430px;
+				flex-direction: column;
+				overflow: hidden;
+				border: 1px solid var(--yt-line);
+				border-radius: var(--radius-card);
+				background: var(--yt-white);
+				box-shadow: var(--shadow-card);
+			}
+
+			.proof-copy {
+				padding: 22px 22px 16px;
+			}
+
+			.device-stage {
+				display: grid;
+				min-height: 310px;
+				place-items: end center;
+				padding: 0 18px 22px;
+			}
+
+			.phone-frame {
+				overflow: hidden;
+				width: min(52vw, 192px);
+				aspect-ratio: 2 / 3;
+				border: 7px solid #101820;
+				border-radius: 24px;
+				background: #101820;
+				box-shadow: 0 14px 28px rgb(0 0 0 / 18%);
+			}
+
+			.phone-frame img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center top;
+				border-radius: 15px;
+			}
+
+			.laptop-frame {
+				width: min(100%, 310px);
+			}
+
+			.laptop-screen {
+				overflow: hidden;
+				aspect-ratio: 16 / 10;
+				border: 6px solid #151b22;
+				border-radius: 8px 8px 4px 4px;
+				background: #111820;
+			}
+
+			.laptop-screen img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: left top;
+			}
+
+			.laptop-base {
+				width: 88%;
+				height: 10px;
+				margin: 0 auto;
+				border-radius: 0 0 18px 18px;
+				background: #d5dae0;
+			}
+
+			.insight-card {
+				width: min(100%, 310px);
+				padding: 16px;
+				border: 1px solid var(--yt-line);
+				border-radius: var(--radius-card);
+				background: #fbfdfb;
+			}
+
+			.insight-card strong {
+				color: var(--yt-blue);
+				font-size: 12px;
+				text-transform: uppercase;
+			}
+
+			.insight-card p {
+				margin: 10px 0;
+				font-size: 14px;
+				line-height: 1.4;
+			}
+
+			.recommendation {
+				margin-top: 12px;
+				padding: 12px;
+				border-radius: 8px;
+				background: #eaf8ed;
+				color: #0b5130;
+				font-size: 13px;
+				font-weight: 700;
+			}
+
+			.metrics-band {
+				background: var(--yt-navy-900);
+				color: var(--yt-white);
+			}
+
+			.metrics-inner {
+				display: grid;
+				grid-template-columns: repeat(5, minmax(0, 1fr));
+				gap: 18px;
+				width: min(100%, var(--content-max));
+				margin: 0 auto;
+				padding: 26px var(--gutter-desktop);
+			}
+
+			.metric {
+				display: grid;
+				grid-template-columns: 58px 1fr;
+				gap: 12px;
+				align-items: center;
+				min-width: 0;
+			}
+
+			.metric img {
+				width: 52px;
+				height: 52px;
+				object-fit: contain;
+			}
+
+			.metric strong {
+				display: block;
+				color: var(--yt-yellow);
+				font-size: 38px;
+				font-weight: 900;
+				line-height: 1;
+			}
+
+			.metric span {
+				display: block;
+				margin-top: 3px;
+				font-size: 14px;
+				font-weight: 750;
+			}
+
+			.features-layout {
+				display: grid;
+				grid-template-columns: minmax(260px, 32%) minmax(0, 68%);
+				gap: 58px;
+				align-items: start;
+			}
+
+			.kicker {
+				margin: 0 0 10px;
+				color: var(--yt-yellow-deep);
+				font-size: 13px;
+				font-weight: 900;
+				text-transform: uppercase;
+			}
+
+			.features-intro h2 {
+				margin: 0 0 22px;
+				max-width: 440px;
+				font-size: 40px;
+				line-height: 1.12;
+			}
+
+			.features-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 34px 28px;
+			}
+
+			.feature-item {
+				display: grid;
+				grid-template-columns: 52px 1fr;
+				gap: 16px;
+				min-width: 0;
+			}
+
+			.feature-item img {
+				width: 48px;
+				height: 48px;
+				object-fit: contain;
+			}
+
+			.testimonials {
+				background: var(--yt-paper);
+			}
+
+			.testimonial-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 26px;
+			}
+
+			.testimonial-card {
+				display: flex;
+				min-height: 168px;
+				flex-direction: column;
+				justify-content: space-between;
+				padding: 24px;
+			}
+
+			.testimonial-card blockquote {
+				margin: 0;
+				color: #122033;
+				font-size: 15px;
+				line-height: 1.5;
+			}
+
+			.testimonial-person {
+				display: grid;
+				grid-template-columns: 46px 1fr;
+				gap: 12px;
+				align-items: center;
+				margin-top: 18px;
+			}
+
+			.avatar {
+				display: grid;
+				width: 46px;
+				height: 46px;
+				place-items: center;
+				border-radius: 50%;
+				background: var(--yt-navy-900);
+				color: var(--yt-yellow);
+				font-weight: 900;
+			}
+
+			.testimonial-person strong,
+			.testimonial-person span {
+				display: block;
+			}
+
+			.testimonial-person strong {
+				font-size: 13px;
+				text-transform: uppercase;
+			}
+
+			.testimonial-person span {
+				color: var(--yt-blue);
+				font-size: 12px;
+				font-weight: 750;
+				line-height: 1.3;
+			}
+
+			.final-cta {
+				background: var(--yt-paper);
+			}
+
+			.final-cta-inner {
+				display: grid;
+				grid-template-columns: 70px 1fr auto;
+				gap: 22px;
+				align-items: center;
+				width: min(calc(100% - 96px), 1500px);
+				margin: 0 auto 0;
+				padding: 24px 32px;
+				border-radius: 12px 12px 0 0;
+				background: var(--yt-yellow);
+				color: #06111f;
+			}
+
+			.final-cta-icon {
+				display: grid;
+				width: 58px;
+				height: 58px;
+				place-items: center;
+				border-radius: 10px;
+				background: rgb(255 255 255 / 35%);
+			}
+
+			.final-cta-icon img {
+				width: 40px;
+				height: 40px;
+				object-fit: contain;
+			}
+
+			.final-cta h2 {
+				margin: 0;
+				font-size: 28px;
+				line-height: 1.15;
+			}
+
+			.final-cta p {
+				margin: 4px 0 0;
+				font-size: 15px;
+				font-weight: 650;
+			}
+
+			.site-footer {
+				background: var(--yt-navy-950);
+				color: var(--yt-white);
+			}
+
+			.footer-inner {
+				display: grid;
+				grid-template-columns: minmax(260px, 1.4fr) repeat(4, minmax(120px, 1fr)) 110px;
+				gap: 34px;
+				width: min(100%, var(--content-max));
+				margin: 0 auto;
+				padding: 34px var(--gutter-desktop) 30px;
+			}
+
+			.footer-brand img {
+				width: 220px;
+				height: auto;
+			}
+
+			.footer-brand p {
+				margin: 18px 0 0;
+				color: rgb(255 255 255 / 72%);
+				font-size: 12px;
+			}
+
+			.footer-col h3 {
+				margin: 0 0 12px;
+				color: rgb(255 255 255 / 88%);
+				font-size: 12px;
+				font-weight: 900;
+				text-transform: uppercase;
+			}
+
+			.footer-col a {
+				display: block;
+				margin: 6px 0;
+				color: rgb(255 255 255 / 72%);
+				font-size: 13px;
+			}
+
+			.socials {
+				display: flex;
+				gap: 12px;
+				justify-content: flex-end;
+			}
+
+			.social {
+				display: grid;
+				width: 34px;
+				height: 34px;
+				place-items: center;
+				border-radius: 50%;
+				background: rgb(255 255 255 / 16%);
+				color: var(--yt-white);
+				font-size: 13px;
+				font-weight: 900;
+			}
+
+			@media (max-width: 1400px) {
+				.header-inner {
+					grid-template-columns: 285px 1fr 240px;
+					gap: 22px;
+				}
+
+				.brand-lockup,
+				.brand-lockup img {
+					width: 285px;
+				}
+
+				.primary-nav {
+					gap: 30px;
+				}
+
+				.hero-shell {
+					grid-template-columns: minmax(360px, 36%) minmax(560px, 64%);
+					gap: 38px;
+				}
+
+				.hero-title {
+					font-size: 58px;
+				}
+
+				.marker-line {
+					font-size: 61px;
+				}
+
+				.hero-product .product-frame {
+					height: 530px;
+				}
+
+				.role-card {
+					grid-template-columns: 58px 1fr;
+					padding: 18px;
+				}
+
+				.role-icon,
+				.love-icon {
+					width: 58px;
+					height: 58px;
+				}
+			}
+
+			@media (max-width: 1279px) {
+				.header-inner {
+					grid-template-columns: 270px 1fr 185px;
+					padding: 0 var(--gutter-tablet);
+				}
+
+				.brand-lockup,
+				.brand-lockup img {
+					width: 270px;
+				}
+
+				.primary-nav {
+					gap: 10px;
+					font-size: 12px;
+				}
+
+				.header-actions {
+					gap: 14px;
+				}
+
+				.login-link {
+					display: none;
+				}
+
+				.hero-shell {
+					grid-template-columns: minmax(340px, 38%) minmax(520px, 62%);
+					min-height: 560px;
+					padding: 34px var(--gutter-tablet) 18px;
+				}
+
+				.hero-title {
+					font-size: 52px;
+				}
+
+				.marker-line {
+					font-size: 55px;
+				}
+
+				.hero-body {
+					font-size: 18px;
+				}
+
+				.hero-benefits {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.hero-product .product-frame {
+					height: 484px;
+				}
+
+				.trust-inner,
+				.section-inner,
+				.metrics-inner,
+				.footer-inner {
+					padding-right: var(--gutter-tablet);
+					padding-left: var(--gutter-tablet);
+				}
+
+				.trust-logos {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+
+				.role-grid,
+				.driver-love-grid {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+
+				.driver-inner {
+					grid-template-columns: minmax(330px, 40%) minmax(500px, 60%);
+					padding: 46px var(--gutter-tablet);
+				}
+
+				.driver-title {
+					font-size: 46px;
+				}
+
+				.driver-script {
+					font-size: 45px;
+				}
+
+				.driver-product .product-frame {
+					height: 470px;
+				}
+
+				.product-proof-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.metrics-inner {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+
+				.features-layout {
+					grid-template-columns: 1fr;
+					gap: 32px;
+				}
+
+				.footer-inner {
+					grid-template-columns: minmax(240px, 1.4fr) repeat(4, minmax(110px, 1fr));
+				}
+
+				.socials {
+					justify-content: flex-start;
+				}
+			}
+
+			@media (max-width: 1100px) {
+				.primary-nav {
+					display: none;
+				}
+			}
+
+			@media (max-width: 1023px) {
+				.site-header {
+					height: 68px;
+				}
+
+				.header-inner {
+					grid-template-columns: 270px 1fr;
+				}
+
+				.primary-nav {
+					display: none;
+				}
+
+				.header-actions {
+					justify-self: end;
+				}
+
+				.hero-shell {
+					grid-template-columns: 1fr;
+					gap: 30px;
+					min-height: 0;
+					padding-top: 42px;
+					padding-bottom: 34px;
+				}
+
+				.hero-copy {
+					max-width: 680px;
+				}
+
+				.hero-product .product-frame {
+					height: auto;
+					aspect-ratio: 16 / 10;
+				}
+
+				.driver-inner {
+					grid-template-columns: 1fr;
+				}
+
+				.driver-bg {
+					background:
+						linear-gradient(90deg, rgb(0 21 34 / 94%) 0%, rgb(0 21 34 / 78%) 55%, rgb(0 21 34 / 55%) 100%),
+						url("assets/lifestyle/driver-phone-bus-hero.png") right center / cover no-repeat;
+				}
+
+				.driver-product .product-frame {
+					height: auto;
+					aspect-ratio: 16 / 10;
+				}
+
+				.features-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.testimonial-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.role-grid,
+				.driver-love-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.footer-inner {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+
+				.footer-brand {
+					grid-column: 1 / -1;
+				}
+
+				.final-cta-inner {
+					width: calc(100% - 64px);
+					grid-template-columns: 60px 1fr;
+				}
+
+				.final-cta-inner .button {
+					grid-column: 2;
+					justify-self: start;
+				}
+			}
+
+			@media (max-width: 767px) {
+				.site-header {
+					height: 64px;
+				}
+
+				.header-inner {
+					grid-template-columns: minmax(0, 1fr) auto;
+					padding: 0 var(--gutter-mobile);
+				}
+
+				.brand-lockup,
+				.brand-lockup img {
+					width: 222px;
+				}
+
+				.header-actions .button {
+					min-height: 42px;
+					padding: 0 14px;
+					font-size: 12px;
+				}
+
+				.hero-shell,
+				.driver-inner,
+				.section-inner,
+				.trust-inner,
+				.metrics-inner,
+				.footer-inner {
+					padding-right: var(--gutter-mobile);
+					padding-left: var(--gutter-mobile);
+				}
+
+				.hero-title {
+					font-size: 46px;
+				}
+
+				.marker-line {
+					font-size: 46px;
+				}
+
+				.eyebrow {
+					font-size: 13px;
+				}
+
+				.hero-body {
+					margin-top: 26px;
+					font-size: 17px;
+				}
+
+				.hero-actions {
+					align-items: stretch;
+				}
+
+				.hero-actions .button {
+					width: 100%;
+				}
+
+				.hero-benefits,
+				.driver-benefits {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.hero-product .product-frame {
+					aspect-ratio: 4 / 3;
+				}
+
+				.trust-title {
+					font-size: 12px;
+				}
+
+				.trust-logos {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					gap: 12px;
+				}
+
+				.trust-logo img {
+					max-width: 175px;
+				}
+
+				.role-grid,
+				.driver-love-grid,
+				.product-proof-grid,
+				.testimonial-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.role-card {
+					grid-template-columns: 62px 1fr;
+				}
+
+				.driver-inner {
+					min-height: 0;
+					padding-top: 46px;
+					padding-bottom: 46px;
+				}
+
+				.driver-title {
+					font-size: 38px;
+				}
+
+				.driver-script {
+					max-width: 100%;
+					font-size: 34px;
+				}
+
+				.driver-body {
+					font-size: 17px;
+				}
+
+				.driver-product .product-frame {
+					aspect-ratio: 4 / 3;
+				}
+
+				.metrics-inner {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.metric strong {
+					font-size: 32px;
+				}
+
+				.features-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.features-intro h2 {
+					font-size: 32px;
+				}
+
+				.final-cta-inner {
+					width: calc(100% - 36px);
+					grid-template-columns: 1fr;
+					gap: 14px;
+					text-align: left;
+				}
+
+				.final-cta-inner .button {
+					grid-column: 1;
+					width: 100%;
+				}
+
+				.footer-inner {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.footer-brand {
+					grid-column: 1 / -1;
+				}
+			}
+
+			@media (max-width: 429px) {
+				.brand-lockup,
+				.brand-lockup img {
+					width: 186px;
+				}
+
+				.header-actions .button {
+					padding: 0 10px;
+					font-size: 11px;
+				}
+
+				.hero-title {
+					font-size: 41px;
+				}
+
+				.marker-line {
+					font-size: 40px;
+				}
+
+				.driver-script {
+					font-size: 31px;
+				}
+
+				.hero-benefits,
+				.driver-benefits,
+				.metrics-inner,
+				.trust-logos {
+					grid-template-columns: 1fr;
+				}
+
+				.button {
+					min-height: 46px;
+					padding-right: 16px;
+					padding-left: 16px;
+				}
+
+				.role-card,
+				.love-card {
+					padding: 18px;
+				}
+
+				.footer-inner {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<header class="site-header">
+				<div class="header-inner">
+					<a class="brand-lockup" href="#" aria-label="Yellow Threads home">
+						<img src="assets/brand/yellow-threads-logo-lockup.png" alt="Yellow Threads Transportation Intelligence">
+					</a>
+					<nav class="primary-nav" aria-label="Primary navigation">
+						<a href="#">Product <span class="nav-chevron">v</span></a>
+						<a href="#">Solutions <span class="nav-chevron">v</span></a>
+						<a href="#">Features <span class="nav-chevron">v</span></a>
+						<a href="#">Resources <span class="nav-chevron">v</span></a>
+						<a href="#">Pricing</a>
+						<a href="#">About</a>
+					</nav>
+					<div class="header-actions">
+						<a class="login-link" href="#">Log In</a>
+						<a class="button button-primary" href="#">Book a Demo</a>
+					</div>
+				</div>
+			</header>
+
+			<main>
+				<section class="hero-district" aria-labelledby="hero-title">
+					<div class="hero-shell">
+						<div class="hero-copy">
+							<p class="eyebrow">Transportation Intelligence for Safer Schools</p>
+							<h1 class="hero-title" id="hero-title">
+								<span class="title-line">Every Incident.</span>
+								<span class="title-line">Every Student.</span>
+								<span class="marker-line">Every Ride.</span>
+							</h1>
+							<p class="hero-body">Yellow Threads helps districts eliminate blind spots, identify behavior trends, and make data-driven decisions that create safer rides for every student.</p>
+							<div class="hero-actions">
+								<a class="button button-primary" href="#">
+									<img class="icon-mini" src="assets/icons/icon-clock.png" alt="">
+									Book a Demo
+								</a>
+								<a class="button button-secondary" href="#">Watch 90-Second Tour</a>
+							</div>
+							<div class="hero-benefits" aria-label="Platform benefits">
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-bus.png" alt=""></div>
+									<strong>Easy to Use</strong>
+									<span>Built for drivers and monitors</span>
+								</div>
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-clock.png" alt=""></div>
+									<strong>Real-Time Data</strong>
+									<span>Instant visibility into incidents</span>
+								</div>
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-ai.png" alt=""></div>
+									<strong>AI-Powered</strong>
+									<span>Identify trends and prevent problems</span>
+								</div>
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-chart.png" alt=""></div>
+									<strong>Actionable Insights</strong>
+									<span>Make better decisions with confidence</span>
+								</div>
+							</div>
+						</div>
+						<div class="hero-product">
+							<div class="product-frame">
+								<img src="assets/product-screenshots/hero-district-dashboard.png" alt="Yellow Threads district dashboard showing district pulse and focus areas">
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="trust-strip" aria-label="Trusted by districts">
+					<div class="trust-inner">
+						<p class="trust-title">Trusted by school districts across New York</p>
+						<div class="trust-logos">
+							<div class="trust-logo">
+								<img src="assets/logos/northport-placeholder.png" alt="Northport East Northport School District placeholder crest">
+								<span class="trust-logo-copy">
+									<span class="trust-logo-name">Northport</span>
+									<span class="trust-logo-subtitle">East Northport<br>School District</span>
+								</span>
+							</div>
+							<div class="trust-logo">
+								<img src="assets/logos/three-village-placeholder.png" alt="Three Village Central School District placeholder crest">
+								<span class="trust-logo-copy">
+									<span class="trust-logo-name">Three Village</span>
+									<span class="trust-logo-subtitle">Central School District</span>
+								</span>
+							</div>
+							<div class="trust-logo">
+								<img src="assets/logos/camden-placeholder.png" alt="Camden Central School District placeholder crest">
+								<span class="trust-logo-copy">
+									<span class="trust-logo-name">Camden</span>
+									<span class="trust-logo-subtitle">Central School District</span>
+								</span>
+							</div>
+							<div class="trust-logo">
+								<img src="assets/logos/lancaster-placeholder.png" alt="Lancaster Central School District placeholder crest">
+								<span class="trust-logo-copy">
+									<span class="trust-logo-name">Lancaster</span>
+									<span class="trust-logo-subtitle">Central School District</span>
+								</span>
+							</div>
+							<div class="trust-logo">
+								<img src="assets/logos/syracuse-placeholder.png" alt="Syracuse City School District placeholder crest">
+								<span class="trust-logo-copy">
+									<span class="trust-logo-name">Syracuse</span>
+									<span class="trust-logo-subtitle">City School District</span>
+								</span>
+							</div>
+							<div class="trust-more">... and many more<br>districts statewide</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="section role-platform" aria-labelledby="role-heading">
+					<div class="section-inner">
+						<div class="section-heading">
+							<h2 id="role-heading">One Platform. Every Role. Total Visibility.</h2>
+						</div>
+						<div class="role-grid">
+							<article class="role-card">
+								<div class="role-icon role-yellow"><img src="assets/icons/icon-bus.png" alt=""></div>
+								<div>
+									<h3>Drivers &amp; Monitors</h3>
+									<p>Report incidents in seconds from any device.</p>
+									<a href="#">Learn more -></a>
+								</div>
+							</article>
+							<article class="role-card">
+								<div class="role-icon role-blue"><img src="assets/icons/icon-school.png" alt=""></div>
+								<div>
+									<h3>School Administrators</h3>
+									<p>Review incidents, track students, and take action.</p>
+									<a href="#">Learn more -></a>
+								</div>
+							</article>
+							<article class="role-card">
+								<div class="role-icon role-purple"><img src="assets/icons/icon-ai.png" alt=""></div>
+								<div>
+									<h3>District Leaders</h3>
+									<p>See patterns, identify trends, and drive better outcomes.</p>
+									<a href="#">Learn more -></a>
+								</div>
+							</article>
+							<article class="role-card">
+								<div class="role-icon role-green"><img src="assets/icons/icon-chart.png" alt=""></div>
+								<div>
+									<h3>Business Officials</h3>
+									<p>Use data to improve operations and support budgeting.</p>
+									<a href="#">Learn more -></a>
+								</div>
+							</article>
+							<article class="role-card">
+								<div class="role-icon role-orange"><img src="assets/icons/icon-shield.png" alt=""></div>
+								<div>
+									<h3>School Safety Teams</h3>
+									<p>Identify risks early and strengthen student safety.</p>
+									<a href="#">Learn more -></a>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<section class="driver-reporting" aria-labelledby="driver-heading">
+					<div class="driver-bg"></div>
+					<div class="driver-inner">
+						<div class="driver-copy">
+							<p class="eyebrow">Easy for Drivers. Powerful for Districts.</p>
+							<h2 class="driver-title" id="driver-heading">Report incidents<br>in seconds.</h2>
+							<div class="driver-script">Make every report count.</div>
+							<p class="driver-body">Quick, simple, and mobile-friendly reporting for drivers and monitors-so nothing gets missed and every student gets the support they need.</p>
+							<div class="driver-benefits">
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-report.png" alt=""></div>
+									<strong>Mobile First</strong>
+									<span>Works on any device, anytime, anywhere.</span>
+								</div>
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-clock.png" alt=""></div>
+									<strong>Save Time</strong>
+									<span>Complete a report in under 60 seconds.</span>
+								</div>
+								<div class="benefit">
+									<div class="benefit-icon"><img src="assets/icons/icon-shield.png" alt=""></div>
+									<strong>Protect Everyone</strong>
+									<span>Accurate reporting keeps students and staff safe.</span>
+								</div>
+							</div>
+						</div>
+						<div class="driver-product">
+							<div class="product-frame">
+								<img src="assets/product-screenshots/desktop-report-form.png" alt="Yellow Threads report form for recording a bus incident">
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="section alt" aria-labelledby="driver-love-heading">
+					<div class="section-inner">
+						<div class="section-heading">
+							<h2 id="driver-love-heading">Why Drivers &amp; Monitors Love Yellow Threads</h2>
+						</div>
+						<div class="driver-love-grid">
+							<article class="love-card">
+								<div class="love-icon role-yellow"><img src="assets/icons/icon-shield.png" alt=""></div>
+								<div>
+									<h3>Simple &amp; Guided</h3>
+									<p>Step-by-step prompts make it easy to report accurately.</p>
+								</div>
+							</article>
+							<article class="love-card">
+								<div class="love-icon role-yellow"><img src="assets/icons/icon-clock.png" alt=""></div>
+								<div>
+									<h3>Fast &amp; Efficient</h3>
+									<p>Finish reports quickly and get back to the route.</p>
+								</div>
+							</article>
+							<article class="love-card">
+								<div class="love-icon role-yellow"><img src="assets/icons/icon-lock.png" alt=""></div>
+								<div>
+									<h3>You're Protected</h3>
+									<p>Your report is time-stamped, secure, and sent to the right people.</p>
+								</div>
+							</article>
+							<article class="love-card">
+								<div class="love-icon role-yellow"><img src="assets/icons/icon-alert.png" alt=""></div>
+								<div>
+									<h3>Your Voice Matters</h3>
+									<p>Share what you see and help create safer rides for every student.</p>
+								</div>
+							</article>
+							<article class="love-card">
+								<div class="love-icon role-yellow"><img src="assets/icons/icon-chart.png" alt=""></div>
+								<div>
+									<h3>Make an Impact</h3>
+									<p>Accurate reports lead to better support and safer schools.</p>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<section class="section" aria-labelledby="proof-heading">
+					<div class="section-inner">
+						<div class="section-heading">
+							<h2 id="proof-heading">One Platform. Every Role. Total Visibility.</h2>
+							<p>Designed for everyone in transportation.</p>
+						</div>
+						<div class="product-proof-grid">
+							<article class="proof-card">
+								<div class="proof-copy">
+									<h3>Drivers &amp; Monitors</h3>
+									<p>Report incidents in seconds from any device.</p>
+								</div>
+								<div class="device-stage">
+									<div class="phone-frame">
+										<img src="assets/product-screenshots/mobile-report-form.png" alt="Mobile report form view">
+									</div>
+								</div>
+							</article>
+							<article class="proof-card">
+								<div class="proof-copy">
+									<h3>School Administrators</h3>
+									<p>Review school-level pulse, needs, and changing patterns.</p>
+								</div>
+								<div class="device-stage">
+									<div class="laptop-frame">
+										<div class="laptop-screen">
+											<img src="assets/product-screenshots/school-dashboard-card.png" alt="School dashboard overview">
+										</div>
+										<div class="laptop-base"></div>
+									</div>
+								</div>
+							</article>
+							<article class="proof-card">
+								<div class="proof-copy">
+									<h3>District Leaders</h3>
+									<p>See district-wide focus areas and trend movement.</p>
+								</div>
+								<div class="device-stage">
+									<div class="laptop-frame">
+										<div class="laptop-screen">
+											<img src="assets/product-screenshots/hero-district-dashboard.png" alt="District dashboard overview">
+										</div>
+										<div class="laptop-base"></div>
+									</div>
+								</div>
+							</article>
+							<article class="proof-card">
+								<div class="proof-copy">
+									<h3>Support Better Decisions</h3>
+									<p>Use data and AI insights to improve safety and behavior.</p>
+								</div>
+								<div class="device-stage">
+									<div class="insight-card">
+										<strong>AI Insight</strong>
+										<p>High-severity incidents increased across selected routes this month.</p>
+										<div class="recommendation">Recommendation: Review morning route coverage and follow-up timing.</div>
+									</div>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<section class="metrics-band" aria-label="Yellow Threads impact metrics">
+					<div class="metrics-inner">
+						<div class="metric">
+							<img src="assets/icons/icon-report.png" alt="">
+							<div><strong>25K+</strong><span>Incidents Reported</span></div>
+						</div>
+						<div class="metric">
+							<img src="assets/icons/icon-bus.png" alt="">
+							<div><strong>150+</strong><span>Active Routes</span></div>
+						</div>
+						<div class="metric">
+							<img src="assets/icons/icon-school.png" alt="">
+							<div><strong>200+</strong><span>Drivers &amp; Monitors</span></div>
+						</div>
+						<div class="metric">
+							<img src="assets/icons/icon-shield.png" alt="">
+							<div><strong>50K+</strong><span>Students Protected</span></div>
+						</div>
+						<div class="metric">
+							<img src="assets/icons/icon-chart.png" alt="">
+							<div><strong>98%</strong><span>Customer Satisfaction</span></div>
+						</div>
+					</div>
+				</section>
+
+				<section class="section" aria-labelledby="features-heading">
+					<div class="section-inner">
+						<div class="features-layout">
+							<div class="features-intro">
+								<p class="kicker">Powerful Features</p>
+								<h2 id="features-heading">Everything you need to manage transportation incidents-better.</h2>
+								<a class="button button-dark" href="#">Explore All Features -></a>
+							</div>
+							<div class="features-grid">
+								<article class="feature-item">
+									<img src="assets/icons/icon-qr.png" alt="">
+									<div>
+										<h3>QR Code Reporting</h3>
+										<p>Quick, mobile-friendly incident reporting.</p>
+									</div>
+								</article>
+								<article class="feature-item">
+									<img src="assets/icons/icon-ai.png" alt="">
+									<div>
+										<h3>AI-Powered Insights</h3>
+										<p>Identify patterns and predict issues early.</p>
+									</div>
+								</article>
+								<article class="feature-item">
+									<img src="assets/icons/icon-school.png" alt="">
+									<div>
+										<h3>Behavior Tracking</h3>
+										<p>Track repeat incidents and student behavior.</p>
+									</div>
+								</article>
+								<article class="feature-item">
+									<img src="assets/icons/icon-alert.png" alt="">
+									<div>
+										<h3>Real-Time Alerts</h3>
+										<p>Instant notifications for critical incidents.</p>
+									</div>
+								</article>
+								<article class="feature-item">
+									<img src="assets/icons/icon-report.png" alt="">
+									<div>
+										<h3>Comprehensive Reports</h3>
+										<p>Custom reports for any audience.</p>
+									</div>
+								</article>
+								<article class="feature-item">
+									<img src="assets/icons/icon-lock.png" alt="">
+									<div>
+										<h3>Secure &amp; Compliant</h3>
+										<p>Built for operational security and FERPA-conscious workflows.</p>
+									</div>
+								</article>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="section testimonials" aria-labelledby="testimonials-heading">
+					<div class="section-inner">
+						<div class="section-heading">
+							<p class="kicker">What Our Clients Say</p>
+							<h2 id="testimonials-heading">Trusted by teams moving student safety forward.</h2>
+						</div>
+						<div class="testimonial-grid">
+							<article class="testimonial-card">
+								<blockquote>"Yellow Threads transformed how we handle transportation incidents. The visibility helps us support students and drivers."</blockquote>
+								<div class="testimonial-person">
+									<div class="avatar">MW</div>
+									<div><strong>Mark W.</strong><span>Transportation Director<br>Northport-East Northport CSD</span></div>
+								</div>
+							</article>
+							<article class="testimonial-card">
+								<blockquote>"The dashboards give me the information I need without having to dig through emails and paper reports."</blockquote>
+								<div class="testimonial-person">
+									<div class="avatar">LP</div>
+									<div><strong>Linda P.</strong><span>Principal<br>Riverside Middle School</span></div>
+								</div>
+							</article>
+							<article class="testimonial-card">
+								<blockquote>"Our drivers know how easy it is to report, and they know their reports are being seen and addressed."</blockquote>
+								<div class="testimonial-person">
+									<div class="avatar">JT</div>
+									<div><strong>James T.</strong><span>Bus Driver<br>Lancaster Central School District</span></div>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<section class="final-cta" aria-labelledby="final-cta-heading">
+					<div class="final-cta-inner">
+						<div class="final-cta-icon"><img src="assets/icons/icon-clock.png" alt=""></div>
+						<div>
+							<h2 id="final-cta-heading">Ready to see Yellow Threads in action?</h2>
+							<p>Join districts using data to create safer rides for every student.</p>
+						</div>
+						<a class="button button-dark" href="#">Book a Demo</a>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<div class="footer-inner">
+					<div class="footer-brand">
+						<img src="assets/brand/yellow-threads-logo-lockup.png" alt="Yellow Threads Transportation Intelligence">
+						<p>&copy; 2026 Yellow Threads Transportation Intelligence. All rights reserved.</p>
+					</div>
+					<div class="footer-col">
+						<h3>Product</h3>
+						<a href="#">Overview</a>
+						<a href="#">Features</a>
+						<a href="#">Security</a>
+					</div>
+					<div class="footer-col">
+						<h3>Solutions</h3>
+						<a href="#">Transportation Directors</a>
+						<a href="#">Principals</a>
+						<a href="#">Superintendents</a>
+					</div>
+					<div class="footer-col">
+						<h3>Resources</h3>
+						<a href="#">Blog</a>
+						<a href="#">Case Studies</a>
+						<a href="#">Support Center</a>
+					</div>
+					<div class="footer-col">
+						<h3>Company</h3>
+						<a href="#">About Us</a>
+						<a href="#">Careers</a>
+						<a href="#">Contact Us</a>
+					</div>
+					<div class="socials" aria-label="Social links">
+						<a class="social" href="#" aria-label="LinkedIn">in</a>
+						<a class="social" href="#" aria-label="Facebook">f</a>
+						<a class="social" href="#" aria-label="Video">&#9654;</a>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>
