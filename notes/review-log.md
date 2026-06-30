@@ -45,9 +45,13 @@ Live capture attempts:
 - Fresh E2E setup failed while resolving stale Clerk organization state.
 - No generated or hand-drawn product UI was substituted.
 
-Limitation:
+Original limitation:
 
 - `mobile-report-form.png` is a local crop from a real driver report form capture, not a fresh mobile viewport capture.
+
+Follow-up correction:
+
+- Visible report-form proof no longer uses that dark mobile crop. The Drivers & Monitors phone card now uses `mobile-report-form-light.png`, and the driver reporting product frame now uses the light replacement version of `desktop-report-form-panel.png`.
 
 Adversarial decision:
 
@@ -186,3 +190,102 @@ Evidence:
 - District names and subtitles are rendered as HTML text beside the marks, avoiding generated text artifacts inside the logo images.
 - Verified the browser-comment viewport size `599x998`: no horizontal scroll, no broken images, no remote requests, and each trust crest renders at `54x54`.
 - Saved verification screenshot: `static-landing/assets/review/trust-logos-599x998.png`.
+
+## Role Icon Replacement Pass
+
+Owner: main agent using online design-system references, built-in ImageGen, and ImageMagick crop
+
+Result: Pass.
+
+Evidence:
+
+- Replaced the five role-card images with a new generated role-specific icon set: drivers/monitors, school administrators, district leaders, business officials, and school safety teams.
+- Kept the new role icons separate from the older generic feature icon files so unrelated sections do not change unexpectedly.
+- Updated role-card CSS to use a component-level `--role-icon-size` variable so the grid track and image size stay synchronized across breakpoints.
+- Verified widths `390x844`, `430x932`, `599x998`, `768x1024`, `1024x768`, `1366x768`, and `1536x864`: no horizontal scroll, no broken images, no remote requests, and no role-card overflow.
+- Saved verification screenshot: `static-landing/assets/review/comment-599x998.png`.
+
+## Driver Product Texture Pass
+
+Owner: main agent using CSS texture and real product screenshot crop
+
+Result: Pass.
+
+Evidence:
+
+- Added a dotted navy/gold texture background to the driver reporting product frame.
+- Replaced the full flat-background report screenshot in that frame with `desktop-report-form-panel.png`, a square crop from the existing real app capture.
+- The crop remains actual product UI; no generated or fake form UI was introduced.
+- Verified widths `390x844`, `599x998`, `768x1024`, `1366x768`, and `1536x864`: no horizontal scroll, no broken images, no remote requests, no overflow, and the product crop fits inside the textured frame.
+- Saved verification screenshot: `static-landing/assets/review/driver-texture-599x998.png`.
+
+## Driver Love Icon Replacement Pass
+
+Owner: main agent using original reference screenshot, built-in ImageGen, and ImageMagick crop
+
+Result: Pass.
+
+Evidence:
+
+- Replaced the five "Why Drivers & Monitors Love" icons with generated high-contrast yellow badge assets: simple/guided, fast/efficient, protected, voice, and impact.
+- Removed the `role-yellow` wrapper from those cards so the section no longer renders yellow icon art on a yellow CSS background.
+- Verified widths `390x844`, `599x998`, `768x1024`, `1366x768`, and `1536x864`: no horizontal scroll, no broken images, no remote requests, no overflow, and each icon renders at `66x66`.
+- Saved verification screenshot: `static-landing/assets/review/driver-love-icons-599x998.png`.
+
+## Light Report Screenshot Replacement Pass
+
+Owner: main agent using first-party archived product capture and ImageMagick crop
+
+Result: Pass.
+
+Evidence:
+
+- Replaced the Drivers & Monitors phone proof image with `mobile-report-form-light.png`, a light real-product crop from `apps/artifacts/manual-smoke-retry-2026-05-19T13-52-07-346Z/reporter-report.png`.
+- Replaced the visible driver reporting panel crop with a light version of `desktop-report-form-panel.png` from the same first-party capture.
+- The old dark report-form assets remain in `assets/manifest.json` for provenance, but they are not referenced by `yellow-threads-landing.html`.
+- Static checks pass: manifest parses, no remote/runtime references are present in the standalone HTML, and the HTML remains ASCII-only.
+- Saved verification screenshot: `static-landing/assets/review/proof-phone-light-599x998.png`.
+- In-app browser reload was blocked by the browser URL policy for `file://`, so this pass uses the saved rendered review screenshot plus static file checks as verification evidence.
+
+## Laptop Composite Replacement Pass
+
+Owner: main agent using original product screenshots, built-in ImageGen, and local render verification
+
+Result: Pass.
+
+Evidence:
+
+- Replaced the CSS-built School Administrators laptop frame with `device-mockups/school-admin-laptop-composite.png`, a full generated laptop composite on a white background using the real school-admin Pulse screenshot as the visual source.
+- Replaced the adjacent CSS-built District Leaders laptop frame with `device-mockups/district-leaders-laptop-composite.png`, a matching full generated laptop composite on a white background using the real district dashboard screenshot as the visual source.
+- Removed the unused `.laptop-frame`, `.laptop-screen`, and `.laptop-base` CSS so the old fake laptop effect is no longer present in the standalone HTML.
+- Verified widths `599x998`, `768x1024`, and `1366x768`: no horizontal scroll, no broken images, no remote requests, and both laptop proof cards resolve to `assets/device-mockups/*-laptop-composite.png`.
+- Static checks pass: manifest parses, all HTML image references exist, and the standalone HTML has no remote/runtime references.
+- Saved verification screenshots: `static-landing/assets/review/laptop-composites-599x998.png` and `static-landing/assets/review/laptop-composites-cards-599.png`.
+
+## District Leaders Angled Laptop Replacement Pass
+
+Owner: main agent using actual district dashboard screenshot, built-in ImageGen, and local render verification
+
+Result: Pass.
+
+Evidence:
+
+- Replaced `device-mockups/district-leaders-laptop-composite.png` with a one-pass generated angled laptop composite using the actual `hero-district-dashboard.png` product screenshot as the screen reference.
+- The new image includes visible laptop depth, keyboard deck, screen perspective, and lifted UI callouts for District Pulse, Where to Focus, and a high-severity metric.
+- Increased `.laptop-composite` max render width from `440px` to `500px` so the callouts remain legible in the 599px review viewport without causing overflow.
+- Verified widths `599x998`, `768x1024`, and `1366x768`: no horizontal scroll, no broken images, no remote requests, and the District Leaders card resolves to `assets/device-mockups/district-leaders-laptop-composite.png`.
+- Saved verification screenshot: `static-landing/assets/review/district-angled-laptop-card-599.png`.
+
+## Testimonial Portrait Replacement Pass
+
+Owner: main agent using built-in ImageGen and local render verification
+
+Result: Pass.
+
+Evidence:
+
+- Replaced the three initials avatars in the testimonials section with generated synthetic professional profile photos: `testimonials/mark-w.png`, `testimonials/linda-p.png`, and `testimonials/james-t.png`.
+- Increased testimonial avatar sizing from `46px` to `58px` so the photos read as profile pictures in the 599px review viewport.
+- Verified widths `599x998`, `768x1024`, and `1366x768`: no horizontal scroll, no broken images, no remote requests, three testimonial image avatars render at `58x58`, and zero testimonial initials-avatar divs remain.
+- Static checks pass: manifest parses, all HTML image references exist, and the standalone HTML has no remote/runtime references.
+- Saved verification screenshot: `static-landing/assets/review/testimonial-portraits-section-599.png`.

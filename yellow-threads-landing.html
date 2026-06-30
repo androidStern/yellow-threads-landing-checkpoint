@@ -460,8 +460,9 @@
 			}
 
 			.role-card {
+				--role-icon-size: 76px;
 				display: grid;
-				grid-template-columns: 68px 1fr;
+				grid-template-columns: var(--role-icon-size) 1fr;
 				gap: 18px;
 				min-height: 142px;
 				padding: 22px;
@@ -502,6 +503,29 @@
 
 			.role-orange {
 				background: #fff0e8;
+			}
+
+			.love-card .love-icon {
+				width: 66px;
+				height: 66px;
+				border-radius: 0;
+				background: transparent;
+			}
+
+			.love-card .love-icon img {
+				width: 66px;
+				height: 66px;
+			}
+
+			.role-card .role-icon {
+				width: var(--role-icon-size);
+				height: var(--role-icon-size);
+				border-radius: 0;
+			}
+
+			.role-card .role-icon img {
+				width: var(--role-icon-size);
+				height: var(--role-icon-size);
 			}
 
 			.role-card h3,
@@ -617,13 +641,35 @@
 			}
 
 			.driver-product .product-frame {
+				position: relative;
+				display: grid;
 				height: 536px;
+				place-items: center;
 				border-width: 6px;
+				background:
+					radial-gradient(circle, rgb(255 196 0 / 26%) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+					radial-gradient(circle, rgb(255 255 255 / 11%) 1px, transparent 1.4px) 9px 9px / 18px 18px,
+					linear-gradient(135deg, #071a2b 0%, #102b45 44%, #061827 100%);
 			}
 
 			.driver-product .product-frame img {
-				object-fit: cover;
-				object-position: center top;
+				position: relative;
+				z-index: 1;
+				width: min(64%, 430px);
+				height: auto;
+				border-radius: 12px;
+				object-fit: contain;
+				object-position: center;
+				box-shadow: 0 26px 70px rgb(0 0 0 / 44%);
+			}
+
+			.driver-product .product-frame::before {
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(circle at 50% 42%, rgb(255 196 0 / 17%), transparent 0 26%),
+					linear-gradient(180deg, rgb(255 255 255 / 10%) 0%, transparent 34%, rgb(0 0 0 / 18%) 100%);
+				content: "";
 			}
 
 			.love-card {
@@ -681,31 +727,12 @@
 				border-radius: 15px;
 			}
 
-			.laptop-frame {
-				width: min(100%, 310px);
-			}
-
-			.laptop-screen {
-				overflow: hidden;
-				aspect-ratio: 16 / 10;
-				border: 6px solid #151b22;
-				border-radius: 8px 8px 4px 4px;
-				background: #111820;
-			}
-
-			.laptop-screen img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: left top;
-			}
-
-			.laptop-base {
-				width: 88%;
-				height: 10px;
-				margin: 0 auto;
-				border-radius: 0 0 18px 18px;
-				background: #d5dae0;
+			.laptop-composite {
+				display: block;
+				width: min(100%, 500px);
+				height: auto;
+				object-fit: contain;
+				object-position: center bottom;
 			}
 
 			.insight-card {
@@ -849,21 +876,22 @@
 
 			.testimonial-person {
 				display: grid;
-				grid-template-columns: 46px 1fr;
-				gap: 12px;
+				grid-template-columns: 58px 1fr;
+				gap: 14px;
 				align-items: center;
 				margin-top: 18px;
 			}
 
 			.avatar {
-				display: grid;
-				width: 46px;
-				height: 46px;
-				place-items: center;
+				display: block;
+				width: 58px;
+				height: 58px;
 				border-radius: 50%;
+				border: 2px solid rgb(255 255 255 / 88%);
 				background: var(--yt-navy-900);
-				color: var(--yt-yellow);
-				font-weight: 900;
+				box-shadow: 0 8px 18px rgb(10 26 42 / 16%);
+				object-fit: cover;
+				object-position: center;
 			}
 
 			.testimonial-person strong,
@@ -1018,12 +1046,12 @@
 				}
 
 				.role-card {
-					grid-template-columns: 58px 1fr;
+					--role-icon-size: 60px;
+					grid-template-columns: var(--role-icon-size) 1fr;
 					padding: 18px;
 				}
 
-				.role-icon,
-				.love-icon {
+				.role-icon {
 					width: 58px;
 					height: 58px;
 				}
@@ -1308,7 +1336,8 @@
 				}
 
 				.role-card {
-					grid-template-columns: 62px 1fr;
+					--role-icon-size: 76px;
+					grid-template-columns: var(--role-icon-size) 1fr;
 				}
 
 				.driver-inner {
@@ -1540,7 +1569,7 @@
 						</div>
 						<div class="role-grid">
 							<article class="role-card">
-								<div class="role-icon role-yellow"><img src="assets/icons/icon-bus.png" alt=""></div>
+								<div class="role-icon"><img src="assets/icons/role-drivers-monitors.png" alt=""></div>
 								<div>
 									<h3>Drivers &amp; Monitors</h3>
 									<p>Report incidents in seconds from any device.</p>
@@ -1548,7 +1577,7 @@
 								</div>
 							</article>
 							<article class="role-card">
-								<div class="role-icon role-blue"><img src="assets/icons/icon-school.png" alt=""></div>
+								<div class="role-icon"><img src="assets/icons/role-school-admins.png" alt=""></div>
 								<div>
 									<h3>School Administrators</h3>
 									<p>Review incidents, track students, and take action.</p>
@@ -1556,7 +1585,7 @@
 								</div>
 							</article>
 							<article class="role-card">
-								<div class="role-icon role-purple"><img src="assets/icons/icon-ai.png" alt=""></div>
+								<div class="role-icon"><img src="assets/icons/role-district-leaders.png" alt=""></div>
 								<div>
 									<h3>District Leaders</h3>
 									<p>See patterns, identify trends, and drive better outcomes.</p>
@@ -1564,7 +1593,7 @@
 								</div>
 							</article>
 							<article class="role-card">
-								<div class="role-icon role-green"><img src="assets/icons/icon-chart.png" alt=""></div>
+								<div class="role-icon"><img src="assets/icons/role-business-officials.png" alt=""></div>
 								<div>
 									<h3>Business Officials</h3>
 									<p>Use data to improve operations and support budgeting.</p>
@@ -1572,7 +1601,7 @@
 								</div>
 							</article>
 							<article class="role-card">
-								<div class="role-icon role-orange"><img src="assets/icons/icon-shield.png" alt=""></div>
+								<div class="role-icon"><img src="assets/icons/role-safety-teams.png" alt=""></div>
 								<div>
 									<h3>School Safety Teams</h3>
 									<p>Identify risks early and strengthen student safety.</p>
@@ -1611,7 +1640,7 @@
 						</div>
 						<div class="driver-product">
 							<div class="product-frame">
-								<img src="assets/product-screenshots/desktop-report-form.png" alt="Yellow Threads report form for recording a bus incident">
+								<img src="assets/product-screenshots/desktop-report-form-panel.png" alt="Yellow Threads report form for recording a bus incident">
 							</div>
 						</div>
 					</div>
@@ -1624,35 +1653,35 @@
 						</div>
 						<div class="driver-love-grid">
 							<article class="love-card">
-								<div class="love-icon role-yellow"><img src="assets/icons/icon-shield.png" alt=""></div>
+								<div class="love-icon"><img src="assets/icons/driver-love-simple-guided.png" alt=""></div>
 								<div>
 									<h3>Simple &amp; Guided</h3>
 									<p>Step-by-step prompts make it easy to report accurately.</p>
 								</div>
 							</article>
 							<article class="love-card">
-								<div class="love-icon role-yellow"><img src="assets/icons/icon-clock.png" alt=""></div>
+								<div class="love-icon"><img src="assets/icons/driver-love-fast-efficient.png" alt=""></div>
 								<div>
 									<h3>Fast &amp; Efficient</h3>
 									<p>Finish reports quickly and get back to the route.</p>
 								</div>
 							</article>
 							<article class="love-card">
-								<div class="love-icon role-yellow"><img src="assets/icons/icon-lock.png" alt=""></div>
+								<div class="love-icon"><img src="assets/icons/driver-love-protected.png" alt=""></div>
 								<div>
 									<h3>You're Protected</h3>
 									<p>Your report is time-stamped, secure, and sent to the right people.</p>
 								</div>
 							</article>
 							<article class="love-card">
-								<div class="love-icon role-yellow"><img src="assets/icons/icon-alert.png" alt=""></div>
+								<div class="love-icon"><img src="assets/icons/driver-love-voice.png" alt=""></div>
 								<div>
 									<h3>Your Voice Matters</h3>
 									<p>Share what you see and help create safer rides for every student.</p>
 								</div>
 							</article>
 							<article class="love-card">
-								<div class="love-icon role-yellow"><img src="assets/icons/icon-chart.png" alt=""></div>
+								<div class="love-icon"><img src="assets/icons/driver-love-impact.png" alt=""></div>
 								<div>
 									<h3>Make an Impact</h3>
 									<p>Accurate reports lead to better support and safer schools.</p>
@@ -1676,7 +1705,7 @@
 								</div>
 								<div class="device-stage">
 									<div class="phone-frame">
-										<img src="assets/product-screenshots/mobile-report-form.png" alt="Mobile report form view">
+										<img src="assets/product-screenshots/mobile-report-form-light.png" alt="Mobile report form view">
 									</div>
 								</div>
 							</article>
@@ -1686,12 +1715,7 @@
 									<p>Review school-level pulse, needs, and changing patterns.</p>
 								</div>
 								<div class="device-stage">
-									<div class="laptop-frame">
-										<div class="laptop-screen">
-											<img src="assets/product-screenshots/school-dashboard-card.png" alt="School dashboard overview">
-										</div>
-										<div class="laptop-base"></div>
-									</div>
+									<img class="laptop-composite" src="assets/device-mockups/school-admin-laptop-composite.png" alt="School dashboard overview shown on a laptop">
 								</div>
 							</article>
 							<article class="proof-card">
@@ -1700,12 +1724,7 @@
 									<p>See district-wide focus areas and trend movement.</p>
 								</div>
 								<div class="device-stage">
-									<div class="laptop-frame">
-										<div class="laptop-screen">
-											<img src="assets/product-screenshots/hero-district-dashboard.png" alt="District dashboard overview">
-										</div>
-										<div class="laptop-base"></div>
-									</div>
+									<img class="laptop-composite" src="assets/device-mockups/district-leaders-laptop-composite.png" alt="District dashboard overview shown on a laptop">
 								</div>
 							</article>
 							<article class="proof-card">
@@ -1816,21 +1835,21 @@
 							<article class="testimonial-card">
 								<blockquote>"Yellow Threads transformed how we handle transportation incidents. The visibility helps us support students and drivers."</blockquote>
 								<div class="testimonial-person">
-									<div class="avatar">MW</div>
+									<img class="avatar" src="assets/testimonials/mark-w.png" alt="Portrait of Mark W.">
 									<div><strong>Mark W.</strong><span>Transportation Director<br>Northport-East Northport CSD</span></div>
 								</div>
 							</article>
 							<article class="testimonial-card">
 								<blockquote>"The dashboards give me the information I need without having to dig through emails and paper reports."</blockquote>
 								<div class="testimonial-person">
-									<div class="avatar">LP</div>
+									<img class="avatar" src="assets/testimonials/linda-p.png" alt="Portrait of Linda P.">
 									<div><strong>Linda P.</strong><span>Principal<br>Riverside Middle School</span></div>
 								</div>
 							</article>
 							<article class="testimonial-card">
 								<blockquote>"Our drivers know how easy it is to report, and they know their reports are being seen and addressed."</blockquote>
 								<div class="testimonial-person">
-									<div class="avatar">JT</div>
+									<img class="avatar" src="assets/testimonials/james-t.png" alt="Portrait of James T.">
 									<div><strong>James T.</strong><span>Bus Driver<br>Lancaster Central School District</span></div>
 								</div>
 							</article>
